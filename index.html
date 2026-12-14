@@ -22,42 +22,61 @@
     <main class="container main-content">
       <section id="recipes" aria-labelledby="recipes-heading">
         <h1 id="recipes-heading" tabindex="-1">My Recipes</h1>
-        <p class="intro">Keep your favorite recipes and cooking tips in one place.</p>
+        <p class="intro">Keep your favorite recipes and cooking tips in one place</p>
         <a class="button" href="#new">Add Recipe</a>
 
-        <article class="panel recipe-card">
-          <p class="recipe-meta">Sample recipe · 50 min cook time · 2 servings</p>
-          <h2><a href="#recipe">Pumpkin Millet Porridge</a></h2>
-        </article>
+        <p id="storage-message" role="status" hidden></p>
+        <div id="recipe-list"></div>
+        <template id="recipe-card">
+          <article class="panel recipe-card">
+            <p class="recipe-meta"></p>
+            <h2><a></a></h2>
+          </article>
+        </template>
       </section>
 
       <section id="new" aria-labelledby="new-heading" hidden>
         <h1 id="new-heading" tabindex="-1">Add Recipe</h1>
-        <div class="panel">
-          <a href="#recipes">Back to recipes</a>
-        </div>
+        <form class="panel recipe-form" id="recipe-form">
+          <label>
+            Recipe name
+            <input name="title" type="text" maxlength="100" required>
+          </label>
+          <div class="form-row">
+            <label>
+              Cook time (minutes)
+              <input name="cookTime" type="number" min="1" required>
+            </label>
+            <label>
+              Servings
+              <input name="servings" type="number" min="1" required>
+            </label>
+          </div>
+          <label>
+            Ingredients (one per line)
+            <textarea name="ingredients" rows="5" maxlength="4000" required></textarea>
+          </label>
+          <label>
+            Instructions (one step per line)
+            <textarea name="instructions" rows="5" maxlength="8000" required></textarea>
+          </label>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="button" type="submit">Save Recipe</button>
+            <a href="#recipes">Back to recipes</a>
+          </div>
+        </form>
       </section>
 
       <section id="recipe" aria-labelledby="recipe-heading" hidden>
         <a class="back-link" href="#recipes">← Back to recipes</a>
-        <h1 id="recipe-heading" tabindex="-1">Pumpkin Millet Porridge</h1>
-        <p class="intro">50 min cook time · 2 servings</p>
+        <h1 id="recipe-heading" tabindex="-1"></h1>
+        <p class="intro" id="recipe-meta"></p>
         <div class="panel">
           <h2>Ingredients</h2>
-          <ul>
-            <li>100 g hulled millet</li>
-            <li>250 g peeled pumpkin, diced</li>
-            <li>250 mL water</li>
-            <li>200 mL milk</li>
-            <li>1 pinch of salt</li>
-            <li>2 tsp sugar</li>
-          </ul>
+          <ul id="recipe-ingredients"></ul>
           <h2>Instructions</h2>
-          <ol>
-            <li>Bring the water, pumpkin, and salt to a boil. Cover and simmer over low heat for 30 minutes.</li>
-            <li>Stir in the sugar, then add the milk and bring the mixture back to a simmer.</li>
-            <li>Rinse the millet in a fine-mesh sieve, then stir it into the pot. Simmer for another 20 minutes, stirring occasionally, until the millet is tender. Serve warm.</li>
-          </ol>
+          <ol id="recipe-instructions"></ol>
         </div>
       </section>
     </main>

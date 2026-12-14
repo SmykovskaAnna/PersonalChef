@@ -27,7 +27,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-a:focus-visible {
+:is(a, button, input, textarea):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -118,6 +118,11 @@ h2 {
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+#recipe-heading {
+  overflow-wrap: anywhere;
 }
 
 .panel p {
@@ -158,12 +163,63 @@ h2 {
 
 .button {
   padding: 0.5rem 1rem;
+  border: 0;
   border-radius: 0.5rem;
   background: var(--accent);
   color: #fff;
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
 }
 
 .button:hover {
   background: var(--accent-hover);
+}
+
+.recipe-form,
+.form-row,
+.recipe-form label {
+  display: grid;
+}
+
+.recipe-form,
+.form-row {
+  gap: 1rem;
+}
+
+.form-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.recipe-form label {
+  gap: 0.375rem;
+  font-weight: 600;
+}
+
+.recipe-form :is(input, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #8c7565;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.recipe-form textarea {
+  resize: vertical;
+}
+
+.panel .form-error {
+  margin: 0;
+  color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
