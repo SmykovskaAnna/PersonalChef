@@ -56,13 +56,36 @@
             Ingredients (one per line)
             <textarea name="ingredients" rows="5" maxlength="4000" required></textarea>
           </label>
-          <label>
-            Instructions (one step per line)
-            <textarea name="instructions" rows="5" maxlength="8000" required></textarea>
-          </label>
+          <div class="instructions-layout form-instructions">
+            <label class="instruction-field">
+              Instructions
+              <textarea name="instructions" rows="5" maxlength="8000" placeholder="One step per line" required></textarea>
+            </label>
+            <div class="voice-field" role="group" aria-labelledby="voice-field-label">
+              <div class="form-label" id="voice-field-label">Voice tip <span class="optional-label">(optional)</span></div>
+              <div class="voice-panel">
+                <p class="attachment-status" id="recording-status" role="status">Record up to 60 seconds.</p>
+                <div class="form-actions">
+                  <button class="button secondary-button" id="record-tip" type="button">Record Voice Tip</button>
+                  <button class="button secondary-button" id="remove-tip" type="button" hidden>Remove Voice Tip</button>
+                </div>
+                <audio id="tip-preview" aria-label="Voice tip preview" controls preload="none" hidden></audio>
+              </div>
+            </div>
+          </div>
+          <div class="photo-field">
+            <label>
+              <span>Dish photo <span class="optional-label">(optional)</span></span>
+              <input id="dish-photo" type="file" accept="image/*" capture="environment" aria-describedby="photo-hint">
+            </label>
+            <p class="attachment-status" id="photo-hint">Take a photo or choose one from your device</p>
+            <p class="attachment-status" id="photo-status" role="status"></p>
+            <img class="dish-photo" id="photo-preview" alt="Preview of your dish photo" hidden>
+            <button class="button secondary-button" id="remove-photo" type="button" hidden>Remove Photo</button>
+          </div>
           <p class="form-error" id="form-error" role="alert" hidden></p>
           <div class="form-actions">
-            <button class="button" type="submit">Save Recipe</button>
+            <button class="button" id="save-recipe" type="submit">Save Recipe</button>
             <a href="#recipes">Back to recipes</a>
           </div>
         </form>
@@ -73,10 +96,19 @@
         <h1 id="recipe-heading" tabindex="-1"></h1>
         <p class="intro" id="recipe-meta"></p>
         <div class="panel">
+          <img class="dish-photo" id="saved-photo" alt="" hidden>
           <h2>Ingredients</h2>
           <ul id="recipe-ingredients"></ul>
-          <h2>Instructions</h2>
-          <ol id="recipe-instructions"></ol>
+          <div class="instructions-layout">
+            <div>
+              <h2>Instructions</h2>
+              <ol id="recipe-instructions"></ol>
+            </div>
+            <section id="saved-voice-tip" aria-labelledby="voice-tip-heading" hidden>
+              <h2 id="voice-tip-heading">Voice Tip</h2>
+              <audio id="saved-audio" aria-label="Recipe voice tip" controls preload="none" hidden></audio>
+            </section>
+          </div>
         </div>
       </section>
     </main>
