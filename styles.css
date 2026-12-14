@@ -229,6 +229,12 @@ h2 {
   gap: 1rem;
 }
 
+.install-status {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 [hidden] {
   display: none !important;
 }

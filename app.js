@@ -1,3 +1,4 @@
+import './src/install-app.js';
 import { legacyRecipePrefix, readRecipes, writeRecipe } from './src/recipe-storage.js';
 import {
   clearDraftAttachments,
