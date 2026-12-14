@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A personal collection of recipes and cooking tips.">
+    <title>Personal Chef</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="#recipes">Personal Chef</a>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="#recipes" aria-current="page">My Recipes</a>
+          <a href="#new">Add Recipe</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section id="recipes" aria-labelledby="recipes-heading">
+        <h1 id="recipes-heading" tabindex="-1">My Recipes</h1>
+        <p class="intro">Keep your favorite recipes and cooking tips in one place.</p>
+        <a class="button" href="#new">Add Recipe</a>
+
+        <article class="panel recipe-card">
+          <p class="recipe-meta">Sample recipe · 50 min cook time · 2 servings</p>
+          <h2><a href="#recipe">Pumpkin Millet Porridge</a></h2>
+        </article>
+      </section>
+
+      <section id="new" aria-labelledby="new-heading" hidden>
+        <h1 id="new-heading" tabindex="-1">Add Recipe</h1>
+        <div class="panel">
+          <a href="#recipes">Back to recipes</a>
+        </div>
+      </section>
+
+      <section id="recipe" aria-labelledby="recipe-heading" hidden>
+        <a class="back-link" href="#recipes">← Back to recipes</a>
+        <h1 id="recipe-heading" tabindex="-1">Pumpkin Millet Porridge</h1>
+        <p class="intro">50 min cook time · 2 servings</p>
+        <div class="panel">
+          <h2>Ingredients</h2>
+          <ul>
+            <li>100 g hulled millet</li>
+            <li>250 g peeled pumpkin, diced</li>
+            <li>250 mL water</li>
+            <li>200 mL milk</li>
+            <li>1 pinch of salt</li>
+            <li>2 tsp sugar</li>
+          </ul>
+          <h2>Instructions</h2>
+          <ol>
+            <li>Bring the water, pumpkin, and salt to a boil. Cover and simmer over low heat for 30 minutes.</li>
+            <li>Stir in the sugar, then add the milk and bring the mixture back to a simmer.</li>
+            <li>Rinse the millet in a fine-mesh sieve, then stir it into the pot. Simmer for another 20 minutes, stirring occasionally, until the millet is tender. Serve warm.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
