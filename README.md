@@ -2,7 +2,7 @@
 
 Personal Chef is an installable recipe notebook with optional dish photos and voice tips. The three views are **My Recipes**, **Add Recipe**, and **Recipe Details**.
 
-[Open Personal Chef on GitHub Pages](https://smykovskaanna.github.io/PersonalChef/). The URL becomes available after the first successful deployment.
+[Open Personal Chef on GitHub Pages](https://smykovskaanna.github.io/PersonalChef/)
 
 ## Features
 

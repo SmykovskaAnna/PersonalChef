@@ -54,6 +54,7 @@ function handleFetch(event) {
 
   const url = new URL(request.url);
   url.search = '';
+  url.hash = '';
   const isAppPage = url.href === scope || url.href === appShell;
   if (request.mode === 'navigate' && isAppPage) {
     event.respondWith(loadAppPage(request));
