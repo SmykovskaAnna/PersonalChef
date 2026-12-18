@@ -1,5 +1,6 @@
 import './src/install-app.js';
-import { legacyRecipePrefix, readRecipes, writeRecipe } from './src/recipe-storage.js';
+import './src/offline.js';
+import { legacyRecipePrefix, readRecipes, requestPersistentStorage, writeRecipe } from './src/recipe-storage.js';
 import {
   clearDraftAttachments,
   getDraftAttachments,
@@ -180,7 +181,12 @@ async function saveRecipe(event) {
     return;
   }
 
-  const { photo, voiceTip, recordingPending } = getDraftAttachments();
+  const { photo, photoPending, voiceTip, recordingPending } = getDraftAttachments();
+  if (photoPending) {
+    formError.textContent = 'Wait for the photo to finish processing before saving.';
+    formError.hidden = false;
+    return;
+  }
   if (recordingPending) {
     formError.textContent = 'Finish recording your voice tip before saving.';
     formError.hidden = false;
@@ -204,9 +210,12 @@ async function saveRecipe(event) {
       voiceTip,
       createdAt: Date.now(),
     };
+    requestPersistentStorage();
     await writeRecipe(recipe);
-  } catch {
-    formError.textContent = 'This recipe could not be saved in your browser. Your entries are still in the form.';
+  } catch (error) {
+    formError.textContent = error?.name === 'QuotaExceededError'
+      ? 'Browser storage is full. Your entries are still in the form.'
+      : 'This recipe could not be saved in your browser. Your entries are still in the form.';
     formError.hidden = false;
     return;
   } finally {

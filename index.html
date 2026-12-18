@@ -22,6 +22,10 @@
       </div>
     </header>
 
+    <p class="offline-notice container" id="offline-notice" role="status" hidden>
+      You’re offline. You can still browse and save recipes, view photos, and play saved voice tips.
+    </p>
+
     <main class="container main-content">
       <section id="recipes" aria-labelledby="recipes-heading">
         <h1 id="recipes-heading" tabindex="-1">My Recipes</h1>
@@ -80,12 +84,12 @@
               </div>
             </div>
           </div>
-          <div class="photo-field">
-            <label>
-              <span>Dish photo <span class="optional-label">(optional)</span></span>
-              <input id="dish-photo" type="file" accept="image/*" capture="environment" aria-describedby="photo-hint">
-            </label>
-            <p class="attachment-status" id="photo-hint">Take a photo or choose one from your device</p>
+          <div class="photo-field" role="group" aria-labelledby="photo-field-label">
+            <div class="form-label" id="photo-field-label">Dish photo <span class="optional-label">(optional)</span></div>
+            <div class="form-actions">
+              <button class="button secondary-button" id="choose-photo" type="button">Add Photo</button>
+            </div>
+            <input id="dish-photo" type="file" accept="image/*" hidden>
             <p class="attachment-status" id="photo-status" role="status"></p>
             <img class="dish-photo" id="photo-preview" alt="Preview of your dish photo" hidden>
             <button class="button secondary-button" id="remove-photo" type="button" hidden>Remove Photo</button>

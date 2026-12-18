@@ -1,4 +1,5 @@
 const photoInput = document.querySelector('#dish-photo');
+const choosePhotoButton = document.querySelector('#choose-photo');
 const photoStatus = document.querySelector('#photo-status');
 const photoPreview = document.querySelector('#photo-preview');
 const removePhotoButton = document.querySelector('#remove-photo');
@@ -8,10 +9,13 @@ const recordingStatus = document.querySelector('#recording-status');
 const audioPreview = document.querySelector('#tip-preview');
 
 const maximumPhotoSize = 15 * 1024 * 1024;
+const maximumPhotoDimension = 1600;
+const photoQuality = 0.8;
 const recordingDuration = 60_000;
 const recordingHint = 'Record up to 60 seconds.';
 const objectUrls = new WeakMap();
 let photo = null;
+let photoPending = false;
 let voiceTip = null;
 let recording = null;
 
@@ -36,13 +40,51 @@ export function showAttachment(element, blob) {
   }
 }
 
-function selectPhoto() {
-  const file = photoInput.files[0];
+function openPhotoPicker() {
+  photoInput.click();
+}
+
+async function optimizePhoto(file) {
+  const image = new Image();
+  const url = URL.createObjectURL(file);
+
+  try {
+    image.src = url;
+    await image.decode();
+    const longestSide = Math.max(image.naturalWidth, image.naturalHeight);
+    const scale = Math.min(1, maximumPhotoDimension / longestSide);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    // Store the resized JPEG instead of the original camera file.
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (blob?.size) {
+          resolve(blob);
+        } else {
+          reject(new Error('The photo could not be encoded.'));
+        }
+      }, 'image/jpeg', photoQuality);
+    });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function selectPhoto(event) {
+  const input = event.currentTarget;
+  const file = input.files[0];
   if (!file) {
     return;
   }
 
-  photoInput.value = '';
+  input.value = '';
   if (file.type && !file.type.startsWith('image/')) {
     photoStatus.textContent = 'Choose an image file.';
     return;
@@ -52,10 +94,23 @@ function selectPhoto() {
     return;
   }
 
-  photo = file;
-  photoStatus.textContent = 'Photo attached.';
-  showAttachment(photoPreview, photo);
-  removePhotoButton.hidden = false;
+  photoPending = true;
+  choosePhotoButton.disabled = true;
+  removePhotoButton.disabled = true;
+  photoStatus.textContent = 'Preparing photo…';
+
+  try {
+    photo = await optimizePhoto(file);
+    showAttachment(photoPreview, photo);
+    removePhotoButton.hidden = false;
+    photoStatus.textContent = 'Photo attached.';
+  } catch {
+    photoStatus.textContent = 'This photo could not be prepared. Try a JPEG or PNG image.';
+  } finally {
+    photoPending = false;
+    choosePhotoButton.disabled = false;
+    removePhotoButton.disabled = false;
+  }
 }
 
 function removePhoto() {
@@ -183,7 +238,7 @@ export function leaveRecipeForm() {
 }
 
 export function getDraftAttachments() {
-  return { photo, voiceTip, recordingPending: Boolean(recording) };
+  return { photo, photoPending, voiceTip, recordingPending: Boolean(recording) };
 }
 
 export function clearDraftAttachments() {
@@ -191,6 +246,7 @@ export function clearDraftAttachments() {
   removeVoiceTip();
 }
 
+choosePhotoButton.addEventListener('click', openPhotoPicker);
 photoInput.addEventListener('change', selectPhoto);
 removePhotoButton.addEventListener('click', removePhoto);
 recordButton.addEventListener('click', toggleRecording);

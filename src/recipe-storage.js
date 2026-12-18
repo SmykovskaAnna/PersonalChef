@@ -2,6 +2,20 @@ export const legacyRecipePrefix = 'personal-chef:recipe:';
 
 const databaseName = 'personal-chef';
 const storeName = 'recipes';
+let persistenceRequested = false;
+
+export async function requestPersistentStorage() {
+  if (persistenceRequested || !navigator.storage?.persist) {
+    return;
+  }
+
+  persistenceRequested = true;
+  try {
+    await navigator.storage.persist();
+  } catch {
+    // Saving remains available if the browser cannot grant persistence
+  }
+}
 
 function openDatabase() {
   return new Promise((resolve, reject) => {

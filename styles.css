@@ -87,6 +87,15 @@ a {
   padding-block: clamp(2rem, 8vw, 5rem);
 }
 
+.offline-notice {
+  margin-block: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--text);
+  background: var(--selected);
+}
+
 h1,
 h2 {
   line-height: 1.15;
@@ -283,16 +292,9 @@ h2 {
   gap: 0.5rem;
 }
 
-.photo-field input[type="file"]::file-selector-button {
-  margin-inline-end: 0.625rem;
-  padding: 0.25rem 0.625rem;
-  border: 1px solid var(--border);
-  border-radius: 0.375rem;
-  color: var(--accent);
-  background: var(--selected);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+.photo-field .form-actions {
+  gap: 0.5rem;
+  margin-block-start: 0.375rem;
 }
 
 .panel .attachment-status {
